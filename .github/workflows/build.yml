@@ -1,4 +1,4 @@
-name: Build Windows Exe
+name: Build Windows Exe (Directory Mode)
 
 on:
   push:
@@ -23,12 +23,13 @@ jobs:
         python -m pip install --upgrade pip
         pip install pyinstaller
 
-    - name: 打包成 .exe
+    - name: 打包成資料夾模式 (onedir)
       run: |
-        pyinstaller --noconsole --onefile --name "HelloTool" app.py
+        # 移除了 --onefile，改為預設的資料夾模式 (onedir)
+        pyinstaller --noconsole --name "HelloTool" app.py
 
-    - name: 上傳打包好的 .exe 檔案
+    - name: 上傳打包好的資料夾
       uses: actions/upload-artifact@v4
       with:
-        name: HelloTool-Windows-Exe
-        path: dist/HelloTool.exe
+        name: HelloTool-Folder-Version
+        path: dist/HelloTool
